@@ -43,6 +43,8 @@ Open http://localhost:3000.
 | `AUTH_SECRET` | dev fallback | Secret used to sign session cookies — **set a long random value in Railway** |
 | `DATA_DIR` | `./data` | Only used by the JSON fallback (no `DATABASE_URL`) |
 | `META_APP_ID` / `META_APP_SECRET` / `META_ACCESS_TOKEN` | — | Meta Marketing API (not wired yet — see admin → Connections) |
+| `PARTNER_API_KEY` | — | Shared secret for the server-to-server routes under `/api/partner/*` that TLE OS reads (ads, leads, entitlement, figures). Unset = those routes refuse every call |
+| `HUB_API_KEY` | — | A separate secret for `POST /api/partner/campaign-link` only: the Marketing Hub attaching a Meta campaign to an agent. The hub holds the same value as `LAUNCHPAD_HUB_KEY`. Unset = the route answers 404. No default; removing it cuts the hub off without touching TLE OS |
 
 ### Postgres on Railway (accounts that survive forever)
 
